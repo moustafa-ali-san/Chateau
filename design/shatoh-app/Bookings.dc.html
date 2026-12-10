@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>شاتوه - الحجوزات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.m{--emph:cubic-bezier(0.05,0.7,0.1,1);--ease:cubic-bezier(0.2,0,0,1);--p:#5b4a9e;--onp:#fff;--pc:#e6def8;--onpc:#211449;--bg:#fbf8ff;--sf:#f3eefa;--card:#ffffff;--on:#1c1b1f;--mut:#48454e;--ln:#cbc4d4;--ok:#1f6b3a;--okc:#c9efd3;--warn:#8a4b00;--warnc:#ffdcb8;--bad:#9b2c2c;--badc:#f6d4d4;background:var(--bg);color:var(--on);min-height:100%;font-family:'Roboto','Noto Sans Arabic',system-ui,sans-serif;box-sizing:border-box}
+@media (prefers-color-scheme:dark){.m{--p:#cfbcff;--onp:#371e6f;--pc:#4a3a7e;--onpc:#ebdfff;--bg:#15131b;--sf:#211e29;--card:#2a2634;--on:#e7e0ec;--mut:#cac4d0;--ln:#49454f;--ok:#9ee0ad;--okc:#1f4a2c;--warn:#ffb873;--warnc:#5b3a14;--bad:#ffb4ab;--badc:#5c2222}}
+.m *{box-sizing:border-box}
+.m a{color:inherit;text-decoration:none}
+.m button{font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ripple{from{transform:scale(0);opacity:.35}to{transform:scale(1);opacity:0}}
+@keyframes grow{from{width:0}}
+.m .rise{animation:rise .55s var(--emph) backwards}
+.m .r1{animation-delay:.05s}.m .r2{animation-delay:.12s}.m .r3{animation-delay:.19s}.m .r4{animation-delay:.26s}.m .r5{animation-delay:.33s}.m .r6{animation-delay:.4s}
+.m .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--ln)}
+.m .title{flex:1 1 200px;margin:0;font-size:24px;font-weight:600}
+.m .btn{position:relative;overflow:hidden;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--p);color:var(--onp);font-weight:600;cursor:pointer;transition:box-shadow .3s var(--ease),transform .2s var(--ease)}
+.m .btn:hover{box-shadow:0 4px 12px rgba(91,74,158,.35)}
+.m .btn:active{transform:scale(.97)}
+.m .btn::after{content:'';position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:currentColor;pointer-events:none;transform:scale(0);opacity:0}
+.m .btn:active::after{animation:ripple .55s var(--ease)}
+.m .days{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;scrollbar-width:none}
+.m .day{flex:0 0 auto;min-width:64px;min-height:72px;border-radius:18px;border:1px solid var(--ln);background:var(--card);display:grid;place-items:center;gap:2px;cursor:pointer;transition:background-color .3s var(--ease),transform .25s var(--ease),color .3s var(--ease)}
+.m .day small{font-size:12px;color:var(--mut)}
+.m .day b{font-size:20px}
+.m .day:hover{transform:translateY(-2px)}
+.m .day.on{background:var(--p);color:var(--onp);border-color:var(--p)}
+.m .day.on small{color:var(--onp)}
+.m .content{padding:4px 16px 110px;display:flex;flex-direction:column;gap:14px}
+.m .sum{display:flex;gap:8px;flex-wrap:wrap}
+.m .pill{padding:6px 14px;border-radius:16px;font-size:13px;background:var(--sf);color:var(--mut)}
+.m .pill b{color:var(--on)}
+.m .panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.m .bk{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--ln);min-height:72px;transition:background-color .25s var(--ease)}
+.m .bk:last-child{border-bottom:0}
+.m .bk:hover{background:var(--sf)}
+.m .time{width:64px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.m .time small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.m .who{flex:1;min-width:0}
+.m .who b{display:block;font-size:15px}
+.m .who span{font-size:13px;color:var(--mut)}
+.m .chip{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap}
+.m .ok{background:var(--okc);color:var(--ok)}
+.m .w{background:var(--warnc);color:var(--warn)}
+.m .bad{background:var(--badc);color:var(--bad)}
+.m .fab{position:fixed;inset-inline-end:20px;bottom:24px;width:56px;height:56px;border-radius:18px;border:0;background:var(--pc);color:var(--onpc);font-size:26px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:border-radius .4s var(--ease),width .4s var(--ease),transform .3s var(--ease)}
+.m .fab:hover{border-radius:24px;width:64px}
+.m .fab:active{transform:scale(.94)}
+.m .bar{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:space-around;background:var(--sf);padding:8px 8px 12px;z-index:3}
+.m .tab{position:relative;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:12px;padding:0 10px;color:var(--mut);border-radius:22px}
+.m .tab.on{color:var(--on);font-weight:700}
+.m .tab.on::before{content:'';position:absolute;top:-8px;left:20%;right:20%;height:3px;border-radius:3px;background:var(--p);animation:grow .45s var(--emph) both}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@media (min-width:960px){.m .fab{bottom:32px}.m .content{padding:8px 32px 32px}.m .head{padding:24px 32px}.m .bar{display:none}}
+@media (prefers-reduced-motion:reduce){.m *,.m *::before,.m *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+<div class="m" dir="rtl">
+  <header class="head rise">
+    <a href="Main.dc.html" aria-label="رجوع للرئيسية" style="font-size:22px;padding:0 8px">&#8594;</a>
+    <h1 class="title">الحجوزات</h1>
+    <button class="btn">حجز جديد</button>
+  </header>
+  <div class="days rise r1" role="tablist" aria-label="اختر اليوم">
+    <button class="day" role="tab" aria-selected="true" aria-label="الخميس ١٠ ديسمبر"><small>الخميس</small><b>١٠</b></button>
+    <button class="day" role="tab" aria-selected="false"><small>الجمعة</small><b>١١</b></button>
+    <button class="day" role="tab" aria-selected="false"><small>السبت</small><b>١٢</b></button>
+    <button class="day" role="tab" aria-selected="false"><small>الأحد</small><b>١٣</b></button>
+    <button class="day" role="tab" aria-selected="false"><small>الاثنين</small><b>١٤</b></button>
+  </div>
+  <div class="content">
+    <div class="sum rise r2">
+      <span class="pill"><b>١٨</b> حجز</span>
+      <span class="pill"><b>٤٢</b> ضيف</span>
+      <span class="pill"><b>٣</b> بانتظار التأكيد</span>
+    </div>
+    <section class="panel rise r3" aria-label="قائمة الحجوزات">
+      <a class="bk rise r3" href="#"><span class="time">٨:٠٠<small>مساءً</small></span><span class="who"><b>أحمد محمود</b><span>٤ أفراد · طاولة ٧</span></span><span class="chip ok">مؤكد</span></a>
+      <a class="bk rise r4" href="#"><span class="time">٨:٣٠<small>مساءً</small></span><span class="who"><b>سارة علي</b><span>٢ أفراد · طاولة ٣</span></span><span class="chip w">بانتظار التأكيد</span></a>
+      <a class="bk rise r5" href="#"><span class="time">٩:٠٠<small>مساءً</small></span><span class="who"><b>شركة النيل</b><span>٨ أفراد · صالة VIP</span></span><span class="chip ok">مؤكد</span></a>
+      <a class="bk rise r6" href="#"><span class="time">١٠:٣٠<small>مساءً</small></span><span class="who"><b>ضيف</b><span>٢ أفراد · بار</span></span><span class="chip bad">ملغي</span></a>
+    </section>
+  </div>
+  <button class="fab" aria-label="حجز سريع">+</button>
+  <nav class="bar" aria-label="التنقل السفلي">
+    <a class="tab" href="Main.dc.html">اليوم</a>
+    <a class="tab on" href="Bookings.dc.html" aria-current="page">الحجوزات</a>
+    <a class="tab" href="#">الطلبات</a>
+    <a class="tab" href="Stock.dc.html">المخزون</a>
+    <a class="tab" href="#">المزيد</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

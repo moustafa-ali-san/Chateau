@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>شاتوه - الرئيسية بالحركة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.m{--ease:cubic-bezier(0.2,0,0,1);--emph:cubic-bezier(0.05,0.7,0.1,1);--p:#5b4a9e;--onp:#fff;--pc:#e6def8;--onpc:#211449;--bg:#fbf8ff;--sf:#f3eefa;--card:#ffffff;--on:#1c1b1f;--mut:#48454e;--ln:#cbc4d4;--ok:#1f6b3a;--okc:#c9efd3;--warn:#8a4b00;--warnc:#ffdcb8;--sk:#ebe5f2;--sk2:#f7f3fb;background:var(--bg);color:var(--on);min-height:100%;font-family:'Roboto','Noto Sans Arabic',system-ui,sans-serif;box-sizing:border-box}
+@media (prefers-color-scheme:dark){.m{--p:#cfbcff;--onp:#371e6f;--pc:#4a3a7e;--onpc:#ebdfff;--bg:#15131b;--sf:#211e29;--card:#2a2634;--on:#e7e0ec;--mut:#cac4d0;--ln:#49454f;--ok:#9ee0ad;--okc:#1f4a2c;--warn:#ffb873;--warnc:#5b3a14;--sk:#332f3d;--sk2:#3d3848}}
+.m *{box-sizing:border-box}
+.m a{color:inherit;text-decoration:none}
+.m button{font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes ripple{from{transform:scale(0);opacity:.35}to{transform:scale(1);opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes count{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enter{animation:rise .6s var(--emph) backwards}
+.m .stat{animation:rise .6s var(--emph) backwards;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.m .stat:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(40,30,70,.14)}
+.m .stat .n{animation:count .5s var(--ease) .4s backwards}
+.m .row{animation:rise .5s var(--emph) backwards;transition:background-color .25s var(--ease)}
+.m .row:hover{background:var(--sk2)}
+.m .row:active{transform:scale(.99)}
+.m .btn{position:relative;overflow:hidden;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--p);color:var(--onp);font-weight:600;cursor:pointer;transition:box-shadow .3s var(--ease),transform .2s var(--ease)}
+.m .btn:hover{box-shadow:0 4px 12px rgba(91,74,158,.35)}
+.m .btn:active{transform:scale(.97)}
+.m .btn::after{content:'';position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:currentColor;pointer-events:none;transform:scale(0);opacity:0}
+.m .btn:active::after{animation:ripple .55s var(--ease)}
+.m .fab{position:fixed;inset-inline-end:20px;bottom:88px;width:56px;height:56px;border-radius:18px;border:0;background:var(--pc);color:var(--onpc);display:grid;place-items:center;font-size:26px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:border-radius .4s var(--ease),transform .3s var(--ease),width .4s var(--ease)}
+.m .fab:hover{border-radius:24px;width:64px;transform:translateY(-2px)}
+.m .fab:active{transform:scale(.94)}
+.m .tab{position:relative;min-height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:22px;color:var(--mut);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.m .tab:hover{background:color-mix(in srgb,var(--on) 8%,transparent)}
+.m .tab.on{background:var(--pc);color:var(--onpc);font-weight:600}
+.m .tab .ico{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5;transition:transform .35s var(--emph)}
+.m .tab.on .ico{transform:scale(1.6);opacity:1}
+.m .side{display:none;width:240px;flex-shrink:0;background:var(--sf);padding:20px 12px;flex-direction:column;gap:4px}
+.m .bar{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:space-around;background:var(--sf);padding:8px 8px 12px;z-index:3;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.m .bar .tab{flex-direction:column;justify-content:center;gap:3px;font-size:12px;min-height:56px;padding:0 10px}
+.m .bar .tab.on{background:none;color:var(--on)}
+.m .bar .tab.on::before{content:'';position:absolute;top:-8px;left:20%;right:20%;height:3px;border-radius:3px;background:var(--p);animation:grow .45s var(--emph) both;transform-origin:center}
+.m .shimmer{background:linear-gradient(90deg,var(--sk) 25%,var(--sk2) 50%,var(--sk) 75%);background-size:300% 100%;animation:shimmer 1.4s linear infinite;border-radius:6px;height:14px}
+.m .chip{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;animation:fade .6s ease .5s both}
+.m .chip.ok{background:var(--okc);color:var(--ok)}
+.m .chip.w{background:var(--warnc);color:var(--warn)}
+.m .bell{animation:pulse 1.2s var(--ease) 3}
+.m .ico-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m .find{min-height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:24px;background:var(--sf);transition:box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.m .find:focus-within{box-shadow:0 0 0 2px var(--p);background:var(--card)}
+.m .find input{border:0;background:transparent;font:inherit;color:var(--on);width:100%;outline:none;min-height:44px}
+.m .iconbtn{width:48px;height:48px;border-radius:50%;border:0;background:var(--sf);color:var(--on);display:grid;place-items:center;cursor:pointer;transition:background-color .25s var(--ease),transform .2s var(--ease)}
+.m .iconbtn:hover{background:var(--pc)}
+.m .iconbtn:active{transform:scale(.92)}
+.m :focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.m .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--ln)}
+.m .title{flex:1 1 200px;margin:0;font-size:24px;font-weight:600}
+.m .main{flex:1;min-width:0;display:flex;flex-direction:column}
+.m .content{padding:16px;display:flex;flex-direction:column;gap:16px;padding-bottom:110px}
+.m .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m .stat{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--ln)}
+.m .stat .k{font-size:13px;color:var(--mut)}
+.m .stat .n{font-size:26px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+.m .stat .t{font-size:12px;color:var(--ok);margin-top:4px}
+.m .panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.m .panel h2{margin:0;padding:16px;font-size:16px;font-weight:600;border-bottom:1px solid var(--ln)}
+.m .row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--ln);min-height:60px;cursor:pointer}
+.m .row:last-child{border-bottom:0}
+.m .av{width:44px;height:44px;border-radius:50%;background:var(--pc);color:var(--onpc);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.m .who{flex:1;min-width:0}
+.m .who b{display:block;font-size:15px}
+.m .who span{font-size:13px;color:var(--mut)}
+.m .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:600px){
+  .m .stats{grid-template-columns:repeat(4,1fr)}
+  .m .content{padding:24px;padding-bottom:32px}
+  .m .bar{display:none}
+  .m .fab{bottom:24px}
+}
+@media (min-width:960px){
+  .m .side{display:flex}
+  .m .head{padding:24px 32px}
+  .m .content{padding:28px 32px}
+}
+.m .d1{animation-delay:.05s}.m .d2{animation-delay:.12s}.m .d3{animation-delay:.19s}.m .d4{animation-delay:.26s}.m .d5{animation-delay:.33s}
+@media (prefers-reduced-motion:reduce){
+  .m *,.m *::before,.m *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</helmet>
+<div class="m" dir="rtl">
+<div style="display:flex;min-height:100%">
+  <aside class="side enter" aria-label="القائمة الرئيسية">
+    <div style="font-size:24px;font-weight:700;color:var(--p);padding:4px 12px 20px">شاتوه</div>
+    <a class="tab on" href="#"><span class="ico"></span>لوحة اليوم</a>
+    <a class="tab" href="Bookings.dc.html"><span class="ico"></span>الحجوزات</a>
+    <a class="tab" href="#"><span class="ico"></span>الطلبات</a>
+    <a class="tab" href="Stock.dc.html"><span class="ico"></span>المخزون</a>
+    <a class="tab" href="#"><span class="ico"></span>العملاء</a>
+    <a class="tab" href="#"><span class="ico"></span>التقارير</a>
+  </aside>
+  <div class="main">
+    <header class="head enter">
+      <h1 class="title">أهلاً، إدارة شاتوه</h1>
+      <label class="find"><svg class="ico-svg" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" aria-label="ابحث عن عميل أو طلب" placeholder="ابحث عن عميل أو طلب"></label>
+      <button class="iconbtn bell" aria-label="الإشعارات"><svg class="ico-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button class="btn">طلب جديد</button>
+    </header>
+    <div class="content">
+      <div class="stats">
+        <div class="stat d1"><div class="k">مبيعات اليوم</div><div class="n">٤٬٢٨٠ ج</div><div class="t">+١٢٪ عن أمس</div></div>
+        <div class="stat d2"><div class="k">حجوزات الليلة</div><div class="n">١٨</div><div class="t">٣ تنتظر التأكيد</div></div>
+        <div class="stat d3"><div class="k">متوسط الفاتورة</div><div class="n">٢٣٠ ج</div><div class="t">+٣٪ هذا الأسبوع</div></div>
+        <div class="stat d4"><div class="k">أصناف قاربت النفاد</div><div class="n">٥</div><div class="t" style="color:var(--warn)">راجع المخزون</div></div>
+      </div>
+      <section class="panel enter d3">
+        <h2>الطلبات الجارية</h2>
+        <a class="row d3" href="#"><span class="av">٧</span><span class="who"><b>أحمد محمود</b><span>٤ أصناف · منذ ٢٠ دقيقة</span></span><span class="amt">٦٤٠ ج</span><span class="chip ok">مدفوع</span></a>
+        <a class="row d4" href="#"><span class="av">٣</span><span class="who"><b>سارة علي</b><span>٢ أصناف · قيد التحضير</span></span><span class="amt">٣٨٠ ج</span><span class="chip w">بانتظار الدفع</span></a>
+        <a class="row d5" href="#"><span class="av">ب</span><span class="who"><b>ضيف البار</b><span>سيجار وكوكتيل</span></span><span class="amt">١١٥ ج</span><span class="chip ok">مدفوع</span></a>
+      </section>
+      <section class="panel enter d5" aria-label="حالة التحميل">
+        <h2>جاري تحميل الحجوزات</h2>
+        <div style="padding:16px;display:grid;gap:12px"><div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:45%"></div><div class="shimmer" style="width:85%"></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+<button class="fab" aria-label="إضافة سريعة">+</button>
+<nav class="bar" aria-label="التنقل السفلي">
+  <a class="tab on" href="#"><span class="ico"></span>اليوم</a>
+  <a class="tab" href="Bookings.dc.html"><span class="ico"></span>الحجوزات</a>
+  <a class="tab" href="#"><span class="ico"></span>الطلبات</a>
+  <a class="tab" href="Stock.dc.html"><span class="ico"></span>المخزون</a>
+  <a class="tab" href="#"><span class="ico"></span>المزيد</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

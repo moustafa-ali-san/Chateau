@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>شاتوه - المخزون</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.m{--emph:cubic-bezier(0.05,0.7,0.1,1);--ease:cubic-bezier(0.2,0,0,1);--p:#5b4a9e;--onp:#fff;--pc:#e6def8;--onpc:#211449;--bg:#fbf8ff;--sf:#f3eefa;--card:#ffffff;--on:#1c1b1f;--mut:#48454e;--ln:#cbc4d4;--ok:#1f6b3a;--okc:#c9efd3;--warn:#8a4b00;--warnc:#ffdcb8;--bad:#9b2c2c;--badc:#f6d4d4;--track:#e6e0ee;background:var(--bg);color:var(--on);min-height:100%;font-family:'Roboto','Noto Sans Arabic',system-ui,sans-serif;box-sizing:border-box}
+@media (prefers-color-scheme:dark){.m{--p:#cfbcff;--onp:#371e6f;--pc:#4a3a7e;--onpc:#ebdfff;--bg:#15131b;--sf:#211e29;--card:#2a2634;--on:#e7e0ec;--mut:#cac4d0;--ln:#49454f;--ok:#9ee0ad;--okc:#1f4a2c;--warn:#ffb873;--warnc:#5b3a14;--bad:#ffb4ab;--badc:#5c2222;--track:#3d3848}}
+.m *{box-sizing:border-box}
+.m a{color:inherit;text-decoration:none}
+.m button{font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.m .rise{animation:rise .55s var(--emph) backwards}
+.m .r1{animation-delay:.05s}.m .r2{animation-delay:.12s}.m .r3{animation-delay:.19s}.m .r4{animation-delay:.26s}.m .r5{animation-delay:.33s}.m .r6{animation-delay:.4s}
+.m .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--ln)}
+.m .title{flex:1 1 200px;margin:0;font-size:24px;font-weight:600}
+.m .find{min-height:48px;display:flex;align-items:center;padding:0 16px;border-radius:24px;background:var(--sf);transition:box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.m .find:focus-within{box-shadow:0 0 0 2px var(--p);background:var(--card)}
+.m .find input{border:0;background:transparent;font:inherit;color:var(--on);width:100%;outline:none;min-height:44px}
+.m .filters{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.m .f{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ln);background:transparent;color:var(--mut);cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+.m .f:hover{background:color-mix(in srgb,var(--on) 8%,transparent)}
+.m .f:active{transform:scale(.96)}
+.m .f.on{background:var(--pc);color:var(--onpc);border-color:transparent;font-weight:600}
+.m .content{padding:12px 16px 110px;display:flex;flex-direction:column;gap:12px}
+.m .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m .kc{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.m .kc .k{font-size:13px;color:var(--mut)}
+.m .kc .v{font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.m .panel{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.m .it{display:grid;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln);transition:background-color .25s var(--ease)}
+.m .it:last-child{border-bottom:0}
+.m .it:hover{background:var(--sf)}
+.m .top{display:flex;align-items:center;gap:12px}
+.m .nm{flex:1;min-width:0}
+.m .nm b{display:block;font-size:15px}
+.m .nm span{font-size:13px;color:var(--mut)}
+.m .qty{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m .track{height:8px;border-radius:8px;background:var(--track);overflow:hidden}
+.m .bar-f{height:100%;border-radius:8px;background:var(--p);transform-origin:right center;animation:fill .9s var(--emph) backwards}
+.m .bar-f.low{background:var(--bad)}
+.m .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.m .chip{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap}
+.m .ok{background:var(--okc);color:var(--ok)}
+.m .bad{background:var(--badc);color:var(--bad)}
+.m .w{background:var(--warnc);color:var(--warn)}
+.m .btn{position:relative;overflow:hidden;min-height:36px;padding:0 14px;border:1px solid var(--p);border-radius:18px;background:transparent;color:var(--p);font-weight:600;cursor:pointer;transition:background-color .25s var(--ease),transform .2s var(--ease)}
+.m .btn:hover{background:var(--pc);color:var(--onpc)}
+.m .btn:active{transform:scale(.96)}
+.m .bar{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:space-around;background:var(--sf);padding:8px 8px 12px;z-index:3}
+.m .tab{position:relative;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:12px;padding:0 10px;color:var(--mut);border-radius:22px}
+.m .tab.on{color:var(--on);font-weight:700}
+.m .tab.on::before{content:'';position:absolute;top:-8px;left:20%;right:20%;height:3px;border-radius:3px;background:var(--p)}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@media (min-width:600px){.m .sum{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:960px){.m .content{padding:12px 32px 32px}.m .head{padding:24px 32px}.m .filters{padding:14px 32px 4px}.m .bar{display:none}}
+@media (prefers-reduced-motion:reduce){.m *,.m *::before,.m *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+<div class="m" dir="rtl">
+  <header class="head rise">
+    <a href="Main.dc.html" aria-label="رجوع للرئيسية" style="font-size:22px;padding:0 8px">&#8594;</a>
+    <h1 class="title">المخزون</h1>
+    <label class="find"><input type="search" aria-label="ابحث عن صنف" placeholder="ابحث عن صنف"></label>
+  </header>
+  <div class="filters rise r1" role="group" aria-label="تصفية">
+    <button class="f on" aria-pressed="true">الكل</button>
+    <button class="f" aria-pressed="false">حرج</button>
+    <button class="f" aria-pressed="false">سيجار</button>
+    <button class="f" aria-pressed="false">مشروبات</button>
+    <button class="f" aria-pressed="false">إكسسوارات</button>
+  </div>
+  <div class="content">
+    <div class="sum rise r2">
+      <div class="kc"><div class="k">أصناف</div><div class="v">١٢٤</div></div>
+      <div class="kc"><div class="k">قيمة المخزون</div><div class="v">٣٨٬٩٠٠ ج</div></div>
+      <div class="kc"><div class="k">حرجة</div><div class="v" style="color:var(--bad)">٣</div></div>
+      <div class="kc"><div class="k">طلبات معلقة</div><div class="v">٢</div></div>
+    </div>
+    <section class="panel rise r3" aria-label="قائمة الأصناف">
+      <div class="it rise r3">
+        <div class="top"><div class="nm"><b>سيجار كونشيتو</b><span>فرع المعادي · الرف A-2</span></div><span class="qty">١٢ علبة</span><span class="chip bad">حرج</span></div>
+        <div class="track" role="img" aria-label="١٢ من ٢٠ علبة"><div class="bar-f low" style="width:60%"></div></div>
+        <div class="meta"><span>الحد الأدنى ٢٠</span><button class="btn">أنشئ أمر شراء</button></div>
+      </div>
+      <div class="it rise r4">
+        <div class="top"><div class="nm"><b>قطانة ماندونغ</b><span>فرع المعادي · الرف B-1</span></div><span class="qty">٤٥ علبة</span><span class="chip ok">مستقر</span></div>
+        <div class="track" role="img" aria-label="٤٥ من ٦٠ علبة"><div class="bar-f" style="width:75%"></div></div>
+        <div class="meta"><span>الحد الأدنى ٢٠</span><span>تكفي ٢٢ يوم</span></div>
+      </div>
+      <div class="it rise r5">
+        <div class="top"><div class="nm"><b>سيجار بونتا</b><span>فرع مدينة نصر · الرف C-4</span></div><span class="qty">٨ علبة</span><span class="chip bad">حرج</span></div>
+        <div class="track" role="img" aria-label="٨ من ١٥ علبة"><div class="bar-f low" style="width:53%"></div></div>
+        <div class="meta"><span>الحد الأدنى ١٥</span><button class="btn">أنشئ أمر شراء</button></div>
+      </div>
+      <div class="it rise r6">
+        <div class="top"><div class="nm"><b>ولاعة</b><span>فرع المعادي · الرف D-3</span></div><span class="qty">٢٠ قطعة</span><span class="chip w">قريب من الحد</span></div>
+        <div class="track" role="img" aria-label="٢٠ من ٢٥ قطعة"><div class="bar-f" style="width:80%;background:var(--warn)"></div></div>
+        <div class="meta"><span>الحد الأدنى ٢٠</span><span>تكفي ٥ أيام</span></div>
+      </div>
+    </section>
+  </div>
+  <nav class="bar" aria-label="التنقل السفلي">
+    <a class="tab" href="Main.dc.html">اليوم</a>
+    <a class="tab" href="Bookings.dc.html">الحجوزات</a>
+    <a class="tab" href="#">الطلبات</a>
+    <a class="tab on" href="Stock.dc.html" aria-current="page">المخزون</a>
+    <a class="tab" href="#">المزيد</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
